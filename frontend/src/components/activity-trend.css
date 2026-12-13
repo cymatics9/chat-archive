@@ -1,0 +1,23 @@
+.ca-trend { min-width:0; min-height:340px }
+.ca-trend-view { display:flex; flex-direction:column; height:100%; min-height:304px }
+.ca-trend-head { display:flex; align-items:center; gap:2px; margin-top:-4px }
+.ca-trend-head h3 { font-size:16px; font-weight:600; margin-right:auto; color:var(--ink) }
+.ca-trend-plot { flex:1; min-height:0; position:relative; border-radius:8px; outline:none }
+.ca-trend-plot:focus-visible { box-shadow:0 0 0 1px color-mix(in srgb,var(--muted) 36%,transparent) }
+.ca-trend-plot > [data-testid=trend-plot] { position:absolute; inset:0 }
+.ca-trend-overlay {
+  position:fixed; inset:0; display:grid; place-items:center; z-index:35; background:#0006;
+  overscroll-behavior:contain; -webkit-app-region:no-drag;
+}
+.ca-trend-large {
+  box-sizing:border-box; width:min(1160px,92vw); height:min(760px,80vh); padding:22px 26px;
+  border-radius:20px; background:var(--base); box-shadow:0 20px 75px #0003;
+}
+.ca-trend-large .ca-trend-view { min-height:0 }
+.ca-trend-large h3 { font-size:18px }
+@media (prefers-reduced-motion:no-preference) {
+  .ca-trend-overlay { animation:ca-trend-in .15s ease-out }
+  .ca-trend-large { animation:ca-trend-scale .18s var(--ease) }
+}
+@keyframes ca-trend-in { from { opacity:0 } }
+@keyframes ca-trend-scale { from { transform:scale(.97) } }

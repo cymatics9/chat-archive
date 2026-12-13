@@ -1,0 +1,127 @@
+.ca-date-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--surface-canvas);
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ca-date-trigger:hover,
+.ca-date-trigger[data-state="open"] {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.ca-date-trigger[data-value]:not([data-value=""]) {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ca-date-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.ca-date-popover {
+  position: relative;
+  z-index: 160;
+  padding: 10px;
+  border: 1px solid var(--border-control);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 23%);
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.ca-date-popover[data-state="open"] {
+  animation: caDateOpen 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ca-date-popover[data-state="closed"] {
+  animation: caDateClose 115ms ease-in;
+}
+
+.ca-date-popover .rdp-root {
+  --rdp-accent-color: var(--text-primary);
+  --rdp-accent-background-color: var(--surface-selected);
+  --rdp-day-width: 32px;
+  --rdp-day-height: 32px;
+  --rdp-day_button-width: 31px;
+  --rdp-day_button-height: 31px;
+  --rdp-day_button-border-radius: 7px;
+  --rdp-selected-border: 1px solid var(--border-control);
+  --rdp-nav-height: 32px;
+  --rdp-nav_button-width: 28px;
+  --rdp-nav_button-height: 28px;
+  --rdp-animation_duration: 160ms;
+  --rdp-animation_timing: cubic-bezier(0.16, 1, 0.3, 1);
+  --rdp-weekday-padding: 4px 0;
+  font-size: 12px;
+}
+
+.ca-date-popover .rdp-caption_label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ca-date-popover .rdp-today:not(.rdp-selected) .rdp-day_button {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+
+.ca-date-popover .rdp-day_button,
+.ca-date-popover .rdp-button_previous,
+.ca-date-popover .rdp-button_next,
+.ca-date-popover .rdp-dropdown_root {
+  border-radius: 7px;
+  transition: background-color 140ms ease;
+}
+
+.ca-date-popover .rdp-day_button:hover:not(:disabled),
+.ca-date-popover .rdp-button_previous:hover:not([aria-disabled="true"]),
+.ca-date-popover .rdp-button_next:hover:not([aria-disabled="true"]),
+.ca-date-popover .rdp-dropdown_root:hover {
+  background: var(--surface-hover);
+}
+
+.ca-date-popover .rdp-selected .rdp-day_button {
+  background: var(--surface-selected);
+  font-size: 12px;
+}
+
+.ca-date-popover .rdp-weekday {
+  color: var(--text-secondary);
+}
+
+.ca-date-clear {
+  display: block;
+  margin: 4px 0 0 auto;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+@keyframes caDateOpen {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes caDateClose {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-date-popover[data-state] {
+    animation: none;
+  }
+}

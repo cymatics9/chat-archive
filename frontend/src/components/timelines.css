@@ -1,0 +1,88 @@
+.ca-month-scrub,.ca-range {
+  position:relative; min-width:0; touch-action:none; user-select:none; cursor:pointer;
+}
+.ca-month-scrub {
+  flex:1; margin-inline:14px; height:50px; outline:none;
+  --tone:var(--chart-timeline);
+}
+.ca-month-bars { position:absolute; inset:3px 0 auto; height:23px; display:flex }
+.ca-month-bars div { flex:1; min-width:0; display:flex; justify-content:center; align-items:flex-end }
+.ca-month-bars i {
+  display:block; width:min(65%,18px); border-radius:5px;
+  background:color-mix(in srgb,var(--tone) 30%,var(--soft));
+}
+.ca-month-bars [data-empty=true] i { width:min(75%,3px); background:color-mix(in srgb,var(--ink) 18%,transparent) }
+.ca-month-bars [data-over=true] i { background:color-mix(in srgb,var(--tone) 58%,var(--soft)) }
+.ca-month-bars [data-active=true] i { background:var(--tone) }
+.ca-month-bars [data-empty=true][data-active=true] i { width:min(75%,9px) }
+.ca-month-rail {
+  position:absolute; top:37px; height:3px; background:color-mix(in srgb,var(--ink) 12%,transparent); border-radius:3px;
+}
+.ca-month-thumb {
+  position:absolute; top:38.5px; width:11px; height:11px; transform:translate(-50%,-50%);
+  background:var(--tone); border:2px solid var(--base); border-radius:50%; cursor:grab;
+  box-shadow:0 1px 4px #0004,0 0 0 1px #0001;
+}
+.ca-month-scrub:is(:focus-visible,:hover) .ca-month-thumb {
+  box-shadow:0 1px 5px #0004,0 0 0 5px color-mix(in srgb,var(--tone) 16%,transparent);
+}
+.ca-month-scrub[data-drag=true],.ca-month-scrub[data-drag=true] .ca-month-thumb { cursor:grabbing }
+.ca-month-scrub[data-drag=true] .ca-month-thumb { transform:translate(-50%,-50%) scale(1.14) }
+.ca-month-scrub:focus-visible:not(:has(.ca-month-thumb)) .ca-month-rail { background:var(--tone) }
+.ca-month-preview {
+  position:absolute; bottom:calc(100% + 4px); transform:translateX(-50%); pointer-events:none;
+  background:var(--surface-elevated); box-shadow:0 3px 15px #0002,0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);
+  border-radius:10px; padding:7px 11px; font-size:12px; font-weight:550; white-space:nowrap;
+  display:flex; gap:10px; z-index:2;
+}
+.ca-month-preview span { font-weight:400; color:var(--text-secondary) }
+.ca-range-wrap { margin:4px var(--grid-right) 0 var(--grid-left) }
+.ca-range {
+  height:28px;
+  --faint:color-mix(in srgb,var(--ink) 10%,transparent);
+  --line:color-mix(in srgb,var(--trend-color) 42%,var(--soft));
+  --dot:color-mix(in srgb,var(--ink) 56%,var(--panel));
+}
+.ca-range::before,.ca-range-window::before {
+  content:""; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+  height:3px; border-radius:3px; pointer-events:none; background:var(--faint);
+}
+.ca-range-window { position:absolute; inset-block:0; cursor:grab }
+.ca-range-window::before { background:var(--line) }
+.ca-range:is(:hover,:focus-within,[data-drag]) .ca-range-window::before { background:var(--trend-color) }
+.ca-range[data-drag=pan] .ca-range-window { cursor:grabbing }
+.ca-range-handle {
+  display:grid; place-items:center; position:absolute; width:24px; height:28px; top:0;
+  cursor:ew-resize; outline:none;
+}
+.ca-range-handle[data-part=start] { left:-12px }
+.ca-range-handle[data-part=end] { right:-12px }
+.ca-range-handle::after {
+  content:""; width:10px; height:10px; border-radius:50%; background:var(--dot);
+  box-shadow:0 0 0 2px var(--panel),0 1px 4px #0002;
+}
+.ca-range:is(:hover,:focus-within,[data-drag]) .ca-range-handle::after { background:var(--trend-color) }
+.ca-range-handle:is(:hover,:focus-visible)::after,
+.ca-range[data-drag=start] [data-part=start]::after,.ca-range[data-drag=end] [data-part=end]::after {
+  transform:scale(1.2);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--trend-color) 20%,transparent);
+}
+.ca-range-handle span {
+  position:absolute; bottom:100%; background:var(--surface-elevated); color:var(--ink);
+  font-size:12px; font-variant-numeric:tabular-nums; padding:5px 9px; border-radius:8px;
+  box-shadow:0 2px 12px #0002; white-space:nowrap; pointer-events:none;
+  opacity:0; transform:translateY(3px); transition:opacity .14s,transform .14s;
+}
+.ca-range:not([data-drag]) .ca-range-handle:is(:hover,:focus-visible) span,
+.ca-range[data-drag=start] [data-part=start] span,.ca-range[data-drag=end] [data-part=end] span {
+  opacity:1; transform:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ca-month-bars i { transition:background .14s ease }
+  .ca-month-thumb { transition:box-shadow .16s,transform .16s }
+  .ca-month-scrub[data-drag=false] .ca-month-thumb {transition:left .23s var(--ease),box-shadow .16s,transform .16s}
+  .ca-month-preview { transition:left .12s var(--ease); animation:ca-scrub-appear .12s ease-out }
+  .ca-range-handle::after,.ca-range-window::before { transition:box-shadow .15s,background .18s,transform .18s var(--ease) }
+  @keyframes ca-scrub-appear { from { opacity:0; transform:translate(-50%,3px) } }
+}
+@media(max-width:960px) { .ca-month-scrub { margin-inline:8px } }

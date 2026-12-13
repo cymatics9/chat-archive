@@ -1,0 +1,41 @@
+{
+  "chatlab": {
+    "exportedAt": 1796960900,
+    "generator": "test-fixture",
+    "version": "0.0.2"
+  },
+  "meta": {
+    "name": "fallback-wx-test",
+    "ownerId": "owner-fb-1",
+    "platform": "weixin",
+    "type": "private"
+  },
+  "members": [
+    {
+      "accountName": "Me",
+      "platformId": "owner-fb-1"
+    },
+    {
+      "accountName": "Peer",
+      "platformId": "peer-fb-1"
+    }
+  ],
+  "messages": [
+    {
+      "accountName": "Me",
+      "content": "好的明天见",
+      "platformMessageId": null,
+      "sender": "owner-fb-1",
+      "timestamp": 1760000200,
+      "type": 0
+    },
+    {
+      "accountName": "Peer",
+      "content": "没问题",
+      "platformMessageId": null,
+      "sender": "peer-fb-1",
+      "timestamp": 1760000300,
+      "type": 0
+    }
+  ]
+}

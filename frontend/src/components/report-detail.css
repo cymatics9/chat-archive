@@ -1,0 +1,72 @@
+.ca-word-bars{min-width:0;color:var(--ink)}
+.ca-word-bars>header,.ca-word-bars form,.ca-drill header,.ca-pager {display:flex;align-items:center;gap:10px}
+.ca-word-bars>header{margin-bottom:12px;gap:6px;flex-wrap:wrap}
+.ca-word-bars>header h3{margin-right:4px}
+.ca-word-bars h3,.ca-drill h3{font-weight:600}
+.ca-word-bars .ca-choice,.ca-word-bars input{font-size:13px;padding:4px 8px;background:var(--soft);border:0;border-radius:8px;min-width:0}
+.ca-word-bars form,.ca-word-bars input{flex:1;min-width:0}
+.ca-word-actions{margin-left:auto;display:flex;align-items:center;gap:2px}
+.ca-drill header>button{margin-left:auto}
+.ca-word-merge-btn{font-size:12px;padding:4px 9px;border-radius:8px;background:var(--soft);color:var(--text-secondary);transition:background .15s,color .15s;white-space:nowrap}
+.ca-word-merge-btn:hover{background:var(--hover);color:var(--ink)}
+.ca-word-merge-btn[aria-pressed=true]{background:var(--sel);color:var(--ink);font-weight:600}
+.ca-word-var-tag{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px;font-weight:400}
+.ca-variant-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 0}
+.ca-var-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--text-secondary);transition:background .14s,color .14s}
+.ca-var-chip:hover{background:var(--hover);color:var(--ink)}
+.ca-var-chip[aria-pressed=true]{background:var(--sel);color:var(--ink);font-weight:600}
+.ca-var-chip small{font-size:11px;color:var(--muted);line-height:1}
+.ca-var-split{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;color:var(--muted);margin-left:2px}
+.ca-var-split:hover{background:var(--hover);color:var(--ink)}
+.ca-var-add-form{display:inline-flex;align-items:center;gap:4px}
+.ca-var-add-form input{width:140px;font-size:12px;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--ink);border:0;outline:0}
+.ca-ai-group-list{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
+.ca-ai-group-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13px;cursor:pointer}
+.ca-ai-group-item input{margin-top:3px;flex:none}
+.ca-word-list{height:278px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.ca-words-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;height:auto;max-height:62vh;gap:2px 22px}
+.ca-words-all button{min-width:0}
+.ca-words-all button span{font-size:14px}
+@media(max-width:720px){.ca-words-all{grid-template-columns:1fr}}
+.ca-word-list button{display:grid;width:100%;grid-template-columns:24px minmax(40px,25%) 1fr max-content;gap:9px;align-items:center;padding:6px 8px;font-variant-numeric:tabular-nums;font-size:13px;text-align:left}
+.ca-word-list span,.ca-word-grid strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ca-word-list i{display:block;height:10px}
+.ca-word-list b{display:block;background:var(--chart-words);height:100%;border-radius:3px;min-width:2px;transition:background .18s}
+.ca-word-list button:hover b{background:color-mix(in srgb,var(--chart-words) 80%,var(--ink))}
+.ca-word-list strong{font-weight:500;min-width:32px;text-align:right}
+.ca-word-list small,.ca-drill small{font-size:12px;color:var(--muted);line-height:1.6}
+.ca-drill,.ca-stars-modal{background:var(--base);color:var(--ink);padding:0;border:none;overflow:hidden;border-radius:18px;margin:auto;box-shadow:0 18px 80px #0003;overscroll-behavior:contain}
+.ca-drill::backdrop,.ca-stars-modal::backdrop{background:#0006}
+.ca-drill{width:min(760px,94vw);max-height:85vh;text-align:left}
+.ca-drill>div{padding:20px 22px;display:flex;flex-direction:column;max-height:85vh;gap:16px}
+.ca-drill header{flex:none;overflow-wrap:anywhere}
+.ca-drill header>div{min-width:0;max-height:90px;overflow:auto}
+.ca-drill header h3{font-size:18px;line-height:1.5}
+.ca-drill>div:has(>.ca-detail-wait){height:min(70vh,595px)}
+.ca-detail-wait{font-size:14px;color:var(--muted);margin:auto}
+.ca-word-grid{display:grid;grid-template-columns:minmax(165px,34%) 1fr;gap:16px;min-height:0;height:min(57vh,500px)}
+.ca-word-grid>aside,.ca-records,.ca-member-report{overflow:auto;min-height:0;overscroll-behavior:contain}
+.ca-word-grid>aside{padding-right:4px}
+.ca-word-grid>section,.ca-drill-stream{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ca-drill-stream{max-height:60vh}
+.ca-word-list button,.ca-word-grid aside button,.ca-records button,.ca-pager button,.ca-member-report button{border-radius:10px;transition:background .16s}
+.ca-word-grid aside button,.ca-member-report button{width:100%;display:flex;align-items:center;gap:9px;padding:10px 9px;font-size:13px;text-align:left}
+.ca-word-grid aside button>span:last-child,.ca-member-report button>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;color:var(--text-secondary)}
+.ca-word-grid aside small{display:block;font-weight:400}
+.ca-word-grid>section>.ca-detail-wait{animation:ca-word-wait .18s .16s both}
+@keyframes ca-word-wait{from{opacity:0}to{opacity:1}}
+.ca-word-list button:hover,.ca-drill button:hover{background:var(--hover)}
+.ca-word-grid aside button[aria-pressed=true]{background:var(--sel)}
+.ca-records{flex:1}
+.ca-records button{display:block;text-align:left;width:100%;padding:10px 12px;overflow-wrap:anywhere;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.ca-records small{display:block;margin-bottom:4px;color:var(--text-secondary)}
+.ca-records svg{display:inline-block;vertical-align:middle}
+.ca-records mark{background:var(--sel);border-radius:3px;color:var(--ink);font-weight:650}
+.ca-records blockquote{padding:5px 10px;color:var(--muted);background:var(--soft);border-radius:7px;margin-bottom:4px;font-size:13px}
+.ca-pager{justify-content:space-between;font-size:12px;color:var(--text-secondary);padding-top:8px}
+.ca-pager button{padding:6px 10px}
+.ca-pager button:disabled{opacity:.35}
+@media(prefers-reduced-motion:no-preference){
+ .ca-drill[open],.ca-stars-modal[open]{animation:ca-detail-in .19s var(--ease)}
+ @keyframes ca-detail-in{from{opacity:0;transform:translateY(8px) scale(.988)}}
+}

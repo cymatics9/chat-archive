@@ -1,0 +1,65 @@
+{
+  "name": "chat-archive-desktop",
+  "version": "2.7.12",
+  "description": "Chat Archive Windows Desktop Application (WeChat & QQ Local Archive)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron artwork/build-icon.cjs",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.chatarchive.desktop",
+    "productName": "Chat Archive",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist-backend/chat-archive-server",
+        "to": "backend/chat-archive-server",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Chat Archive",
+      "uninstallDisplayName": "Chat Archive",
+      "artifactName": "ChatArchive-Setup-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

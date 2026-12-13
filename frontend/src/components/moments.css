@@ -1,0 +1,23 @@
+.ca-moments {font-size:13px;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.ca-moments h3 {font-size:14px;font-weight:600;margin:0 0 10px}
+.ca-moments h4 {font-size:12px;font-weight:500;margin:16px 0 5px;color:var(--text-secondary)}
+.ca-moments button {display:flex;align-items:center;gap:10px;min-width:0;padding:8px;border-radius:9px;text-align:left;transition:background .14s}
+.ca-moments button:hover,.ca-moments button:focus-visible {background:var(--surface-hover)}
+.ca-moments button>svg {color:var(--text-muted);flex:none;transition:transform .14s}
+.ca-moments button:hover>svg {transform:translateX(2px)}
+.ca-moments strong {font-weight:550}
+.ca-moments small {font-size:12px;color:var(--text-muted)}
+.ca-peaks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ca-peaks button {gap:2px 8px;flex-wrap:wrap;justify-content:center;background:var(--surface-subtle)}
+.ca-bursts,.ca-speakers {max-height:242px;overflow-y:auto;margin:0 -6px}
+.ca-bursts button,.ca-speakers button {width:100%}
+.ca-bursts button>span:first-child {min-width:0;flex:1}
+.ca-bursts small,.ca-speaker-name {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca-moment-total {flex:none;text-align:right}
+.ca-speakers {max-height:353px}
+.ca-speakers button {padding-block:6px}
+.ca-speaker-name {width:35%}
+.ca-speaker-meter {flex:1}
+.ca-speaker-meter i {display:block;height:7px;min-width:2px;background:var(--chart-speakers);border-radius:3px}
+.ca-speakers button:hover i {background:color-mix(in srgb,var(--chart-speakers) 80%,var(--ink))}
+.ca-speakers .ca-moment-total {min-width:4em}
